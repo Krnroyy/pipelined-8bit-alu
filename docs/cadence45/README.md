@@ -107,3 +107,51 @@ EDA databases are not included in this documentation.
 [View physical design screenshots](SCREENSHOTS.md)
 
 [View implementation script reference](RUN.md)
+
+## RTL and Implementation Provenance
+
+The Cadence implementation uses the baseline RTL in
+`rtl/alu8_pipeline.sv`, with top module `alu8_pipeline`.
+
+The synthesis script and final Conformal reference both use
+this baseline RTL rather than an experimental ALU variant.
+
+## Timing Configuration
+
+- Clock period: 3.0 ns.
+- Clock uncertainty: 0.1 ns.
+- Maximum input and output delays: 1.2 ns.
+- Minimum input and output delays: 0.0 ns.
+- Independent setup and hold analysis using slow and fast libraries.
+- Signal-integrity-aware timing analysis with propagated clocks.
+- OCV and CPPR configuration.
+- One initial RC corner at 25 C.
+- Post-route extraction using low extraction effort.
+
+The SDC specifies input transition 0.1 and output load 0.01.
+Their units must be interpreted using the active Liberty/tool units.
+
+The active-low asynchronous reset is excluded from the input
+data-delay group. External reset arrival and recovery/removal
+coverage require separate review.
+
+## Comparison with OpenROAD
+
+The two flows use the same baseline RTL, but different process
+technologies, libraries, timing assumptions and extraction models.
+
+Cadence synthesized cell area, final die area and OpenROAD routed
+cell area are different metrics and are not directly interchangeable.
+
+The Cadence target frequency is 333.33 MHz. A separate maximum
+frequency sweep was not established for this implementation.
+
+## Evidence and Reproduction Status
+
+The reported results are retained from the original local Cadence run.
+The repository currently contains implementation scripts and layout
+screenshots, rather than the complete raw commercial EDA reports.
+
+The portable script copies have not been independently rerun.
+
+[Implementation challenges and debugging](DEBUGGING.md)

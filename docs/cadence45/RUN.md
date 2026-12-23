@@ -74,3 +74,45 @@ Power estimates use default switching activity.
 Production-qualified RC extraction, DFT, IR drop and
 electromigration verification are outside the scope of
 this implementation.
+
+## Original Tool Environment
+
+The original implementation used the college Cadence installation.
+
+Confirmed tool versions include:
+
+- Innovus 20.14
+- Tempus 20.20
+- PVS 20.11
+
+Other exact tool versions should be taken from the original run
+logs rather than inferred.
+
+## Working Directory Layout
+
+Create a local implementation directory directly below the
+repository root.
+
+Required local directories include scripts, constraints, outputs,
+reports, checkpoints and logs.
+
+Copy the reference scripts and constraints from this documentation
+directory into the local working directory.
+
+Configure LIB44 to point to an authorized compatible GSCLIB045
+installation.
+
+The GDS stream-out map and proprietary PDK data must be supplied
+locally.
+
+Use fresh Innovus sessions when restoring checkpoints.
+
+The synthesis and final equivalence templates must be instantiated
+with the correct library paths.
+
+These are reproduction guidelines, not a verified unattended
+automation procedure.
+
+Before accepting a stage, inspect its completion message, reports,
+generated outputs and error messages. Some historical scripts catch
+errors without returning a failure exit status.

@@ -1,6 +1,99 @@
-# Pipelined 8-bit ALU — learning project
+# Pipelined 8-bit ALU
 
-This starter project implements a two-stage 8-bit arithmetic logic unit in
+SystemVerilog RTL design, functional verification, logic synthesis and ASIC physical implementation using both open-source and commercial EDA toolchains.
+
+![Regression](https://github.com/Krnroyy/pipelined-8bit-alu/actions/workflows/alu-regression.yml/badge.svg)
+
+## Project Highlights
+
+- Two-stage 8-bit pipelined ALU.
+- One-cycle response latency and one request per clock throughput.
+- Directed, randomized, exhaustive and UVM verification.
+- Formal equivalence checking using Yosys and Cadence Conformal.
+- RTL-to-GDSII implementation using OpenROAD and SKY130HD.
+- RTL-to-GDSII implementation using Cadence Genus and Innovus at 45 nm.
+- Post-route timing analysis using Cadence Tempus.
+- Physical verification using Cadence PVS.
+
+## Cadence 45 nm ASIC Implementation
+
+![Final routed ALU layout](docs/cadence45/screenshots/01_final_layout.png)
+
+### Implementation Results
+
+| Parameter | Result |
+|---|---:|
+| Technology | GPDK045 / GSCLIB045 v4.4 |
+| Target clock period | 3 ns |
+| Target frequency | 333.33 MHz |
+| Die dimensions | 55.80 x 56.24 um |
+| Die area | 3138.192 um2 |
+| Synthesized cell area | 579.690 um2 |
+| Synthesized instances | 263 |
+| Final non-filler instances | 313 |
+| Filler instances | 476 |
+| Total physical instances | 789 |
+| Slow-corner setup slack | +0.946 ns |
+| Fast-corner hold slack | +0.022 ns |
+| Estimated post-route power | 117.730 uW |
+| Conformal equivalence | 44/44 points |
+| PVS DRC | 0 reported violations |
+| PVS LVS | MATCH |
+
+These are reported academic implementation results, not measurements from fabricated silicon or production-qualified signoff.
+
+### Power Distribution and Clock Routing
+
+| Power Distribution Network | Clock Routing |
+|---|---|
+| ![Power network](docs/cadence45/screenshots/03_power_network.png) | ![Clock routing](docs/cadence45/screenshots/05_clock_routing.png) |
+
+## Implementation Toolchains
+
+| Stage | Open-source Flow | Commercial EDA Flow |
+|---|---|---|
+| RTL | SystemVerilog | SystemVerilog |
+| Technology | SKY130HD, 130 nm | GSCLIB045 v4.4, 45 nm |
+| Synthesis | Yosys | Cadence Genus |
+| Physical design | OpenROAD | Cadence Innovus |
+| Timing analysis | OpenSTA / OpenROAD | Cadence Tempus |
+| Logical equivalence | Yosys / ORFS checks | Cadence Conformal |
+| Physical verification | ORFS routing checks | Cadence PVS |
+| Output | GDSII | GDSII |
+
+Both baseline implementations use the same RTL source. Their technology libraries, timing constraints and extraction settings differ. Therefore, the results should not be interpreted as a direct tool-performance benchmark.
+
+## Functional Verification Highlights
+
+| Verification Method | Reported Result |
+|---|---|
+| Directed checks | 14 passed |
+| Consecutive randomized requests | 64 passed |
+| Exhaustive input combinations | 524,288 per variant |
+| UVM responses checked | 121 |
+| UVM opcode/flag cross coverage | 100% |
+| Clean UVM errors and fatals | 0 |
+| Yosys shared ADD/SUB equivalence | 43 points proven |
+
+## Project Documentation
+
+- [RTL source](rtl/alu8_pipeline.sv)
+- [UVM verification](README_UVM_SETUP.md)
+- [Cadence implementation results](docs/cadence45/README.md)
+- [Physical design screenshots](docs/cadence45/SCREENSHOTS.md)
+- [Implementation script reference](docs/cadence45/RUN.md)
+- [Physical design debugging](docs/cadence45/DEBUGGING.md)
+- [Project completion summary](docs/PROJECT_COMPLETION.md)
+- [OpenROAD timing reports](reports/orfs_timing_sweep/)
+- [GitHub Actions regression](https://github.com/Krnroyy/pipelined-8bit-alu/actions)
+
+The original OpenROAD design exploration and regression details are preserved below.
+
+---
+
+## RTL Design and OpenROAD Implementation
+
+This project implements a two-stage 8-bit arithmetic logic unit in
 SystemVerilog. It accepts one request per clock when `in_valid` is high and
 asserts `out_valid` one clock later. Requests can be accepted on consecutive
 cycles.
@@ -49,7 +142,7 @@ This is a learning flow. SKY130's published PDK documentation describes its
 current release as an experimental preview; these results are not production
 signoff.
 
-The project is published as [release v1.0.0](https://github.com/Krnroyy/pipelined-8bit-alu/releases/tag/v1.0.0).
+The original project milestone is available as [release v1.0.0](https://github.com/Krnroyy/pipelined-8bit-alu/releases/tag/v1.0.0).
 
 ## Physical-design tools and process
 
@@ -158,7 +251,3 @@ The script checks all five ALU variants. It runs directed/random and exhaustive 
 ## Formal equivalence
 
 Yosys 0.52 proved all 43 equivalence points between the baseline and shared ADD/SUB ALU, with zero unproven points. The check covers the outputs and matched pipeline state. It runs `async2sync` on both designs, so reset behavior is compared using the same synchronous formal model. Run it from the project root with `yosys -Q -s scripts/check_shared_add_sub_equivalence.ys`. The regression script and GitHub Actions run this proof alongside simulation.
-
-## Cadence 45 nm ASIC Implementation
-
-See the [Cadence physical design results](docs/cadence45/README.md) for implementation details, timing results, power estimates, DRC and LVS verification.

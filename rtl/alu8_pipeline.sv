@@ -69,7 +69,7 @@ module alu8_pipeline (
                 if (b_s1[2:0] != 3'd0)
                     carry_comb = (a_s1 >> (b_s1[2:0] - 1'b1)) & 1'b1;
             end
-            // Reserved opcode returns zero with all flags clear.
+            // Reserved opcode returns zero with carry and overflow cleared.
             default: begin
                 result_comb   = 8'd0;
                 carry_comb    = 1'b0;
