@@ -34,8 +34,8 @@ The implementation used VDD and VSS supply nets.
 Clock buffers and inverters were selected from compatible library
 cells.
 
-CCOpt generated the clock distribution network for the pipeline
-registers.
+CCOpt processed 32 constrained clock sinks. The original CTS
+report shows zero clock-tree buffers and zero clock-tree inverters.
 
 The configured targets were 50 ps skew and 150 ps maximum
 transition. These are target settings, not measured final values.

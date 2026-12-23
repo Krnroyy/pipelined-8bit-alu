@@ -80,6 +80,7 @@ Both baseline implementations use the same RTL source. Their technology librarie
 - [RTL source](rtl/alu8_pipeline.sv)
 - [UVM verification](README_UVM_SETUP.md)
 - [Cadence implementation results](docs/cadence45/README.md)
+- [Verified Cadence report results](docs/cadence45/reports/README.md)
 - [Physical design screenshots](docs/cadence45/SCREENSHOTS.md)
 - [Implementation script reference](docs/cadence45/RUN.md)
 - [Physical design debugging](docs/cadence45/DEBUGGING.md)

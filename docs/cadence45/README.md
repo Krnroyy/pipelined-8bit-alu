@@ -155,3 +155,15 @@ screenshots, rather than the complete raw commercial EDA reports.
 The portable script copies have not been independently rerun.
 
 [Implementation challenges and debugging](DEBUGGING.md)
+
+## Verified Report Evidence
+
+[Detailed numerical results from the original Cadence reports](reports/README.md)
+
+The evidence summary includes synthesis, placement,
+independent timing, parasitic annotation, power, CTS,
+Conformal and PVS verification results.
+
+It also documents the original timing-constraint and
+rule-processing warnings without distributing raw proprietary
+EDA report contents.
