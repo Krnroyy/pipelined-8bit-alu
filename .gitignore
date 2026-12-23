@@ -3,3 +3,9 @@ build/
 *.fst
 *.log
 *.jou
+
+# Local Cadence implementation databases
+/cadence45/
+/cadence45_v44/
+/cadence45_v44_noscan/
+/cadence45_run/

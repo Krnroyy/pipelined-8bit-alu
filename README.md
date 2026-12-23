@@ -158,3 +158,7 @@ The script checks all five ALU variants. It runs directed/random and exhaustive 
 ## Formal equivalence
 
 Yosys 0.52 proved all 43 equivalence points between the baseline and shared ADD/SUB ALU, with zero unproven points. The check covers the outputs and matched pipeline state. It runs `async2sync` on both designs, so reset behavior is compared using the same synchronous formal model. Run it from the project root with `yosys -Q -s scripts/check_shared_add_sub_equivalence.ys`. The regression script and GitHub Actions run this proof alongside simulation.
+
+## Cadence 45 nm ASIC Implementation
+
+See the [Cadence physical design results](docs/cadence45/README.md) for implementation details, timing results, power estimates, DRC and LVS verification.

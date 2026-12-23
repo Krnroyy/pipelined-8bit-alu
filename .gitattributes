@@ -1,1 +1,7 @@
 * text=auto eol=lf
+
+# Preserve binary screenshot contents
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text

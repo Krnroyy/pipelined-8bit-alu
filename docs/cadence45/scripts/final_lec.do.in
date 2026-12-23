@@ -1,0 +1,29 @@
+set log file reports/final_lec/conformal.log -replace
+
+read library __LIB44__/timing/slow_vdd1v2_basicCells.lib -liberty -both
+
+read design ../rtl/alu8_pipeline.sv -systemverilog -golden
+
+read design outputs/final/alu_final.v -verilog -revised
+
+set root module alu8_pipeline -golden
+
+set root module alu8_pipeline -revised
+
+report design data
+
+report black box
+
+set system mode lec
+
+add compared points -all
+
+compare
+
+report statistics
+
+report unmapped points
+
+report compare data
+
+exit -force
